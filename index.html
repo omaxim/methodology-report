@@ -157,6 +157,10 @@ figure .figc { position:absolute; top:2mm; right:0; font-size:7.6pt; opacity:0; 
 figure:hover .figc { opacity:1; }
 ::highlight(comment) { background:#ffe98a; }
 ::highlight(comment-active) { background:#ffc94d; }
+.anchor-active { background:#ffe98a; box-shadow:0 0 0 3px #ffe98a; border-radius:2px; }
+[data-fig].anchor-active { background:none; box-shadow:0 0 0 3px #ffc94d; }
+.note { cursor:pointer; }
+.note .gone { margin-top:4px; font-size:.9em; color:var(--muted); font-style:italic; }
 #bar {
   position:sticky; top:0; z-index:30; display:flex; gap:14px; align-items:center; justify-content:center;
   padding:6px 12px; background:rgba(20,48,74,.96); color:#fff; font-size:12px;
@@ -198,6 +202,61 @@ figure:hover .figc { opacity:1; }
 }
 .note .meta a:hover, #bar a:hover { text-decoration:underline; }
 .note input.who { width:100%; font:inherit; border:1px solid var(--note-line); border-radius:3px; padding:3px 4px; margin-bottom:4px; }
+
+/* ---- a phone. The sheet gives up its paper size and the text runs the width of the screen; the
+   contents fold into one strip under the bar, which names the section being read and opens the
+   list when tapped; the notes of a page sit under it, and a comment is written in a box held at
+   the top of the screen, where the keyboard does not cover it. */
+#tocnow { display:none; }
+@media screen and (max-width:860px) {
+  h1, h2 { scroll-margin-top:80px; }
+  #bar { height:30px; padding:0 12px; justify-content:flex-start; gap:12px; white-space:nowrap; overflow:hidden; }
+  #bar .hint { display:none; }
+  #toc {
+    position:sticky; top:30px; bottom:auto; width:auto; padding:0; overflow:visible; border-right:0;
+    border-bottom:1px solid var(--line); box-shadow:0 1px 3px rgba(20,32,44,.1); font-size:14px;
+  }
+  #tocnow {
+    display:block; width:100%; border:0; background:#fff; color:var(--muted); font:inherit; text-align:left;
+    padding:9px 34px 9px 12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; position:relative; cursor:pointer;
+  }
+  #tocnow b { color:var(--navy); font-weight:600; }
+  #tocnow::after {
+    content:""; position:absolute; right:14px; top:50%; width:7px; height:7px; margin-top:-6px;
+    border-right:1.5px solid var(--muted); border-bottom:1.5px solid var(--muted); transform:rotate(45deg);
+  }
+  #toc.open #tocnow::after { transform:rotate(-135deg); margin-top:-1px; }
+  #toc .all {
+    display:none; position:absolute; left:0; right:0; top:100%; max-height:70vh; overflow-y:auto; overscroll-behavior:contain;
+    background:#fff; border-top:1px solid var(--line); box-shadow:0 8px 18px rgba(20,32,44,.22); padding:8px 8px 14px;
+  }
+  #toc.open .all { display:block; }
+  #toc a { padding:8px 8px; }
+  #toc a.chapter { font-size:12px; margin-top:8px; }
+  .page { display:block; padding:10px 8px 0; min-width:0; }
+  .page:last-of-type { padding-bottom:24px; }
+  .sheet { width:auto; height:auto; padding:5mm 4.5mm 4mm; outline:none !important; }
+  .sheet::after { display:none !important; }
+  header.running { margin-bottom:4mm; }
+  /* a drawing keeps a size its labels can be read at and slides sideways in its frame */
+  figure { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  figure svg, figure > table { min-width:560px; }
+  figure .figc { position:sticky; left:0; display:block; opacity:1; margin-top:6px; font-size:12px; padding:4px 0; border:0; background:none; color:var(--accent); text-decoration:underline; }
+  .body > table { display:block; overflow-x:auto; }
+  .notes { width:auto; margin-top:8px; font-size:13px; }
+  .note { position:static; margin-bottom:6px; padding:8px 10px; }
+  .note .meta { font-size:12px; gap:18px; }
+  .note.draft {
+    position:fixed; z-index:60; top:74px !important; left:8px; right:8px; margin:0; padding:10px 12px;
+    box-shadow:0 4px 18px rgba(20,32,44,.35);
+  }
+  .note.draft q { max-height:4.1em; overflow:hidden; }
+  .note.draft .meta { font-size:15px; }
+  .note.draft .meta span { font-size:12px; }
+  .note textarea, .note input.who { font-size:16px; padding:6px; }   /* under 16px an iPhone zooms into the field */
+  #addc { font-size:15px; padding:8px 14px; }
+  #tip { max-width:calc(100vw - 16px); }
+}
 </style></head><body><div id="bar"></div><div class="page" data-chapter="auto" data-page="1"><section class="sheet"><header class="running"><span>Data methodology</span><span>Auto</span></header><div class="body"><h1><i data-src="auto.md:3"></i>Auto: plug-in share of new vehicles, by maker</h1>
 <p class="lede">Weighted by volume, the <span class="fact" data-fact="auto.makers" data-from="output/site/auto.json#headline.n">41</span> makers in the dataset start at a plug-in share of <span class="fact" data-fact="auto.share_base_all_makers" data-from="output/site/auto.json#brands[]: every maker, those with no base-year share at the value their path starts from (share_floor), weighted by volume_2030_proj">24%</span> in <span class="fact" data-fact="auto.base_year" data-from="output/site/auto.json#headline.path">2025</span>, and the model puts the share at <span class="fact" data-fact="auto.share_horizon" data-from="output/site/auto.json#headline.share">45%</span> for <span class="fact" data-fact="auto.horizon_year" data-from="output/site/auto.json#headline.path">2030</span>. Company targets, taken as stated, set the <span class="fact" data-fact="auto.horizon_year" data-from="output/site/auto.json#headline.path">2030</span> share for <span class="fact" data-fact="auto.tier1_target_volume_share" data-from="output/site/auto.json#brands[].rung x volume_2030_proj">48%</span> of volume, and the dataset cannot test how far targets run ahead of sales. Single changes of rule put the result anywhere from <span class="fact" data-fact="auto.case_own_trend_share" data-from="rule: every maker with a share of its own for 2024 and 2025 continues that yearly change to 2030 (never below its 2025 share); all other makers unchanged">40%</span> to <span class="fact" data-fact="auto.range_high" data-from="output/site/auto.json#headline.high">55%</span><span class="claim" title="Checked against the data at build time"></span>. Gaps in the plug-in counts that <span class="fact" data-fact="auto.short_baseline_makers" data-from="output/site/auto.json#brands[].baseline_floor">Stellantis, Ford and GM</span> publish hold both the start and the result down.</p>
 
@@ -571,7 +630,7 @@ figure:hover .figc { opacity:1; }
         (f.dataset.was ? `<br>Changed: was ${f.dataset.was}` : "");
     const r = f.getBoundingClientRect();
     tip.hidden = false;
-    tip.style.left = Math.min(r.left, innerWidth - 350) + "px";
+    tip.style.left = Math.max(4, Math.min(r.left, innerWidth - 350)) + "px";
     tip.style.top = r.bottom + 6 + "px";
   });
 
@@ -638,6 +697,19 @@ figure:hover .figc { opacity:1; }
       const hit = (page ? $$(blocks, page).find(holds) : null)
         || $$(`.page[data-chapter="${c.chapter}"] .body`).flatMap((b) => $$(blocks, b)).find(holds);
       if (hit) return hit;
+      // the sentence has been rewritten since: the passage of the chapter that shares the most of
+      // its words, if it shares at least two fifths of them
+      const words = (t) => new Set((t.toLowerCase().match(/[a-z0-9][a-z0-9.,%-]{3,}/g) || []));
+      const want = words(c.quote + " " + (c.context || ""));
+      let best = null, share = 0;
+      if (want.size >= 3) for (const b of $$(`.page[data-chapter="${c.chapter}"] .body`).flatMap((x) => $$("p, li, figcaption", x))) {
+        const have = words(b.textContent);
+        let n = 0;
+        for (const w of want) n += have.has(w);
+        if (n / want.size > share) { share = n / want.size; best = b; }
+      }
+      if (best && share >= 0.4) return best;
+      return page ? $(".body", page) : null;   // rewritten beyond recognition: its old line would point at the wrong words
     }
     if (el) return el;
     return page ? $(".body", page) : null;
@@ -662,6 +734,8 @@ figure:hover .figc { opacity:1; }
   function render() {
     $$(".notes").forEach((n) => (n.innerHTML = ""));
     const marks = [], activeMarks = [];
+    spots = [];
+    $$(".anchor-active").forEach((x) => x.classList.remove("anchor-active"));
     const shown = comments.filter((c) => showDone || c.status !== "done");
     const byPage = new Map();
     for (const c of shown) {
@@ -672,7 +746,10 @@ figure:hover .figc { opacity:1; }
       if (!byPage.has(page)) byPage.set(page, []);
       byPage.get(page).push({ c, top });
       const r = el && c.status !== "done" ? quoteRange(el, c.quote) : null;
-      if (r) (c.id === activeId ? activeMarks : marks).push(r);
+      if (r) { (c.id === activeId ? activeMarks : marks).push(r); spots.push({ c, r }); }
+      // the comment that was clicked always shows where it belongs: its words if they are still
+      // there, otherwise the whole passage or figure
+      else if (c.id === activeId && el && !el.matches(".body, .page")) el.classList.add("anchor-active");
     }
     for (const [page, list] of byPage) {
       let floor = 0;
@@ -691,11 +768,33 @@ figure:hover .figc { opacity:1; }
     drawBar();
   }
 
+  // ---- from a comment to its text and back
+  let spots = [];
+  function pick(c, from) {
+    activeId = activeId === c.id && from === "note" ? null : c.id;
+    render();
+    if (!activeId) return;
+    if (from === "note") {
+      const r = spots.find((x) => x.c === c)?.r;
+      const el = anchorOf(c);
+      if (r) {      // bring the words themselves to the middle of the screen
+        const b = r.getBoundingClientRect();
+        scrollTo({ top: scrollY + b.top - innerHeight / 2 + b.height / 2 });
+      } else el?.scrollIntoView({ block: "center" });
+    } else $(".note.active")?.scrollIntoView({ block: "center" });
+  }
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest?.(".sheet .body") || getSelection().toString()) return;
+    const hit = spots.find(({ r }) => [...r.getClientRects()].some((b) =>
+      e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom));
+    if (hit) pick(hit.c, "text");
+  });
+
   const esc = (s) => (s || "").replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
 
   function noteEl(c) {
     const n = document.createElement("div");
-    n.className = "note" + (c.status === "done" ? " done" : "") + (c.id === activeId ? " active" : "");
+    n.className = "note" + (c.status === "done" ? " done" : "") + (c.id === activeId ? " active" : "") + (c._draft ? " draft" : "");
     if (c._draft) {
       n.innerHTML = `${c.quote ? `<q>${esc(c.quote)}</q>` : ""}${STORE ? `<input class="who" placeholder="Your name" maxlength="60">` : ""}<textarea placeholder="Your comment. Cmd+Enter ${STORE ? "posts" : "saves"}."></textarea>
         <div class="meta"><span>${STORE ? "Shown publicly, with your name" : ""}</span><button data-a="save">${STORE ? "Post" : PUB ? "Post on GitHub" : "Save"}</button><button data-a="cancel">Cancel</button></div>`;
@@ -703,6 +802,8 @@ figure:hover .figc { opacity:1; }
       const who = $("input.who", n);
       ta.value = c.text || "";
       if (who) who.value = c.name || myName();
+      ta.oninput = () => { c.text = ta.value; };          // a redraw (the phone turned) keeps the words
+      if (who) who.oninput = () => { c.name = who.value; };
       setTimeout(() => (who && !who.value ? who : ta).focus());
       const save = () => {
         const text = ta.value.trim();
@@ -726,14 +827,13 @@ figure:hover .figc { opacity:1; }
     if (PUB) {
       n.innerHTML = `${c.quote ? `<q>${esc(c.quote)}</q>` : c.fig ? "<q>On the figure</q>" : ""}
         <div class="txt">${esc(c.text)}</div>
+        ${(c.quote || c.fig) && anchorOf(c)?.matches(".body, .page") ? `<div class="gone">The ${c.quote ? "passage" : "figure"} this was written on has been ${c.quote ? "rewritten" : "replaced"} since.</div>` : ""}
         ${(c.replies || []).map((r) => `<div class="reply"><b>${esc(r.who)}:</b> ${esc(r.text)}</div>`).join("")}
         <div class="meta"><span>${esc(c.author)} · ${esc((c.created || "").slice(0, 10))}</span>
           ${STORE ? "" : `<a href="${esc(c.url)}" target="_blank" rel="noopener">#${c.number}: reply or resolve on GitHub</a>`}</div>`;
       n.onclick = (e) => {
         if (e.target.closest("a")) return;
-        activeId = activeId === c.id ? null : c.id;
-        render();
-        if (activeId) anchorOf(c)?.scrollIntoView({ block: "center", behavior: "smooth" });
+        pick(c, "note");
       };
       return n;
     }
@@ -749,9 +849,7 @@ figure:hover .figc { opacity:1; }
       if (a === "edit") { c._draft = true; return render(); }
       if (a === "done") return send({ op: "upsert", comment: { ...c, status: c.status === "done" ? "open" : "done" } });
       if (a === "del") return confirm("Delete this comment?") && send({ op: "delete", id: c.id });
-      activeId = activeId === c.id ? null : c.id;
-      render();
-      if (activeId) anchorOf(c)?.scrollIntoView({ block: "center", behavior: "smooth" });
+      pick(c, "note");
     };
     return n;
   }
@@ -771,7 +869,7 @@ figure:hover .figc { opacity:1; }
       (canSave ? "" : `<span class="warn">Read-only: open through serve.py to comment</span>`) +
       (status ? `<span class="${statusKind}">${esc(status)}</span>` : "") +
       (PUB && !STORE ? `<a href="${GH}/issues" target="_blank" rel="noopener">All comments on GitHub</a>` : "") +
-      `<span style="opacity:.6">Select text to comment${PUB && !STORE ? " (needs a GitHub account)" : ""} · hover a number for its source</span>`;
+      `<span class="hint" style="opacity:.6">Select text to comment${PUB && !STORE ? " (needs a GitHub account)" : ""} · hover a number for its source</span>`;
     const t = $("#tdone");
     if (t) t.onclick = () => { showDone = !showDone; render(); };
   }
@@ -789,9 +887,8 @@ figure:hover .figc { opacity:1; }
   add.hidden = true;
   document.body.append(add);
   let pending = null;
-  document.addEventListener("mouseup", (e) => {
-    if (e.target === add || e.target.closest(".notes")) return;
-    setTimeout(() => {
+  const touch = matchMedia("(pointer:coarse)");
+  function offer() {
       const sel = getSelection();
       const text = sel.toString().trim();
       const node = sel.rangeCount ? sel.getRangeAt(0).commonAncestorContainer : null;
@@ -813,9 +910,24 @@ figure:hover .figc { opacity:1; }
       };
       const r = sel.getRangeAt(0).getBoundingClientRect();
       add.hidden = false;
-      add.style.left = r.right + scrollX + 6 + "px";
-      add.style.top = r.top + scrollY - 4 + "px";
-    });
+      if (touch.matches) {
+        // under the selection: the phone's own Copy menu sits above it
+        add.style.left = scrollX + Math.max(8, Math.min(r.left, innerWidth - add.offsetWidth - 8)) + "px";
+        add.style.top = r.bottom + scrollY + 30 + "px";
+      } else {
+        add.style.left = r.right + scrollX + 6 + "px";
+        add.style.top = r.top + scrollY - 4 + "px";
+      }
+  }
+  document.addEventListener("mouseup", (e) => {
+    if (e.target === add || e.target.closest(".notes")) return;
+    setTimeout(offer);
+  });
+  let settle = 0;
+  document.addEventListener("selectionchange", () => {
+    if (!touch.matches || document.activeElement?.closest?.(".notes")) return;
+    clearTimeout(settle);
+    settle = setTimeout(offer, 350);
   });
   add.onclick = () => { add.hidden = true; if (pending) draft(pending); getSelection().removeAllRanges(); };
   $$("figure[data-fig]").forEach((f) => {
@@ -830,8 +942,17 @@ figure:hover .figc { opacity:1; }
   });
 
   // ---- contents: a sidebar of chapters and their sections, for moving around
+  // On a phone it folds into one strip under the bar that names the section being read and opens
+  // the whole list when tapped.
   const toc = document.createElement("nav");
   toc.id = "toc";
+  const now = document.createElement("button");
+  now.id = "tocnow";
+  now.setAttribute("aria-label", "Contents");
+  const all = document.createElement("div");
+  all.className = "all";
+  toc.append(now, all);
+  const narrow = matchMedia("(max-width:860px)");
   const heads = [];
   let list = null;
   $$(".page").forEach((page) => {
@@ -843,22 +964,25 @@ figure:hover .figc { opacity:1; }
       a.title = h.textContent.trim();
       if (h.tagName === "H1") {
         a.className = "chapter";
-        toc.append(a);
+        all.append(a);
         list = document.createElement("div");
         list.className = "sections";
-        toc.append(list);
+        all.append(list);
       } else {
-        (list || toc).append(a);
+        (list || all).append(a);
       }
       a.onclick = (e) => {
         e.preventDefault();
+        toc.classList.remove("open");
         h.scrollIntoView({ block: "start", behavior: "smooth" });
         history.replaceState(null, "", "#" + h.id);
       };
-      heads.push({ h, a });
+      heads.push({ h, a, chapter: chapterTitle(page.dataset.chapter), top: h.tagName === "H1" });
     });
   });
-  document.body.append(toc);     // always shown; it follows the reader's position
+  $("#bar").after(toc);          // always shown; it follows the reader's position
+  now.onclick = () => { toc.classList.toggle("open"); spy(); };
+  document.addEventListener("click", (e) => { if (!e.target.closest("#toc")) toc.classList.remove("open"); });
   function spy() {
     let cur = heads[0];
     for (const x of heads) {
@@ -867,8 +991,10 @@ figure:hover .figc { opacity:1; }
     }
     for (const x of heads) x.a.classList.toggle("here", x === cur);
     // keep the current section in view inside the sidebar itself
-    const r = cur?.a.getBoundingClientRect(), t = toc.getBoundingClientRect();
-    if (r && (r.top < t.top + 8 || r.bottom > t.bottom - 8)) toc.scrollTop += r.top - t.top - t.height / 3;
+    if (cur) now.innerHTML = `<b>${esc(cur.chapter)}</b>${cur.top ? "" : " · " + esc(cur.a.textContent)}`;
+    const box = narrow.matches ? all : toc;
+    const r = cur?.a.getBoundingClientRect(), t = box.getBoundingClientRect();
+    if (r && t.height && (r.top < t.top + 8 || r.bottom > t.bottom - 8)) box.scrollTop += r.top - t.top - t.height / 3;
   }
   addEventListener("scroll", spy, { passive: true });
   spy();
@@ -877,6 +1003,8 @@ figure:hover .figc { opacity:1; }
   checkOverflow();
   render();
   reload();
-  addEventListener("resize", render);
+  // a phone reports a resize each time its address bar slides away: only a new width moves the notes
+  let width = innerWidth;
+  addEventListener("resize", () => { if (innerWidth !== width) { width = innerWidth; render(); } });
 })();
 </script></body></html>
